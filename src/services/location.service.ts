@@ -3,6 +3,13 @@ import { getStoredToken } from "../utils/sessionAuth";
 
 const API_BASE_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 
+export const DEFAULT_FOOD_LOCATION = {
+  latitude: 13.7563,
+  longitude: 100.5018,
+  accuracy: 0,
+  sourceType: "default_no_location",
+} as const;
+
 export type GpsResult = {
   success: boolean;
   coords?: {
@@ -56,7 +63,7 @@ export const getCurrentGpsCoordinates = async (options?: PositionOptions): Promi
       return {
         success: false,
         errorType: "denied",
-        message: "กรุณาเปิดสิทธิ์ Location ใน Browser และ System Settings ของ Mac (Privacy & Security -> Location Services)"
+        message: "กรุณาเปิดสิทธิ์ Location ใน Browser หรือการตั้งค่าอุปกรณ์"
       };
     }
 
@@ -77,14 +84,14 @@ export const getCurrentGpsCoordinates = async (options?: PositionOptions): Promi
       console.error("[LocationService] All attempts failed:", secondError.code, secondError.message);
 
       let errorType: GpsResult["errorType"] = "unknown";
-      let message = "ไม่สามารถระบุพิกัดตำแหน่งได้ กรุณาตรวจสอบการเปิด Location Services ใน System Settings ของ Mac";
+      let message = "ไม่สามารถระบุพิกัดตำแหน่งได้ กรุณาตรวจสอบการเปิด Location Services ในอุปกรณ์ของคุณ";
 
       if (secondError.code === secondError.PERMISSION_DENIED) {
         errorType = "denied";
-        message = "กรุณาเปิดสิทธิ์ Location ใน Browser และ System Settings ของ Mac (Privacy & Security -> Location Services)";
+        message = "กรุณาเปิดสิทธิ์ Location ใน Browser หรือการตั้งค่าอุปกรณ์";
       } else if (secondError.code === secondError.POSITION_UNAVAILABLE) {
         errorType = "unavailable";
-        message = "ไม่พบสัญญาณพิกัด กรุณาตรวจสอบว่า Mac เชื่อมต่อ Wi-Fi และเปิด Location Services";
+        message = "ไม่พบสัญญาณพิกัด กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตและเปิด Location Services";
       } else if (secondError.code === secondError.TIMEOUT) {
         errorType = "timeout";
         message = "หมดเวลาการค้นหาพิกัด กรุณาลองใหม่อีกครั้ง";
@@ -122,8 +129,16 @@ export const uploadFoodLocationService = async (payload: FoodLocationPayload): P
 
     const latitude = Number(payload.latitude ?? payload.lat);
     const longitude = Number(payload.longitude ?? payload.lng);
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+      return {
+        success: false,
+        locatRefId: null,
+        error: "พิกัดตำแหน่งไม่ถูกต้อง (latitude/longitude)"
+      };
+    }
     const accuracy = payload.accuracy_m !== undefined ? Number(payload.accuracy_m) : undefined;
     const lineUid = payload.line_uid?.toString() || payload.user_id?.toString() || "";
+    const sourceType = payload.source_type;
 
     // Backend reads coordinates from query string / x-* headers only (not from body)
     const query = new URLSearchParams({
@@ -132,7 +147,8 @@ export const uploadFoodLocationService = async (payload: FoodLocationPayload): P
       latitude: String(latitude),
       longitude: String(longitude),
       line_uid: lineUid,
-      ...(accuracy !== undefined && { accuracy_m: String(accuracy) })
+      ...(accuracy !== undefined && { accuracy_m: String(accuracy) }),
+      ...(sourceType && { source_type: sourceType })
     });
 
     headers["x-latitude"] = String(latitude);
@@ -140,6 +156,9 @@ export const uploadFoodLocationService = async (payload: FoodLocationPayload): P
     headers["x-line-uid"] = lineUid;
     if (accuracy !== undefined) {
       headers["x-accuracy-m"] = String(accuracy);
+    }
+    if (sourceType) {
+      headers["x-source-type"] = sourceType;
     }
 
     const response = await fetch(`${API_BASE_URL}/api/upload-location?${query.toString()}`, {
