@@ -133,7 +133,8 @@ const Regispage = () => {
           height: parseFloat(formData.height) || null,
           activity_level: formData.activityLevel,
           goal: formData.goal,
-          cal: tdeeValue
+          cal: tdeeValue,
+          display_name: user.display_name || user.displayName || user.name || ''
         };
 
         if (isExistingUser) {

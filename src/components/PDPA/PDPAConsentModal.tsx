@@ -104,14 +104,15 @@ export const PDPAConsentModal = ({
 
       const localKey = `pdpa_consent_v_${template.version}`;
       sessionStorage.setItem(localKey, "true");
-      sessionStorage.setItem("gps_consent", "true");
 
       if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
           (position) => {
+            sessionStorage.setItem("gps_consent", "true");
             console.log("PDPA GPS permission granted:", position.coords);
           },
           (error) => {
+            sessionStorage.setItem("gps_consent", "false");
             console.warn("PDPA GPS permission declined or unavailable:", error.message);
           },
           { enableHighAccuracy: true, timeout: 8000 }

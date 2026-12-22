@@ -19,7 +19,7 @@ import {
   deleteMenuAfterService
 } from '../../../services/menu.service';
 import { getUserService } from '../../../services/user.service';
-import { getCurrentGpsCoordinates, uploadFoodLocationService } from '../../../services/location.service';
+import { DEFAULT_FOOD_LOCATION, getCurrentGpsCoordinates, uploadFoodLocationService } from '../../../services/location.service';
 import { getStoredUser } from '../../../utils/sessionAuth';
 import { compressImage } from '../../../utils/imageCompressor';
 import { analyzeFoodImage, isUnrecognizedFood } from '../../../services/aiFoodAnalysis.service';
@@ -435,34 +435,40 @@ const FoodMenu = () => {
   };
 
   const handleConfirmSave = async () => {
-    if (!pendingFoodData || !user?.id) return;
+    if (!pendingFoodData) return;
+    if (!user?.id) {
+      message.error('ไม่พบข้อมูลผู้ใช้งาน กรุณาเข้าสู่ระบบใหม่อีกครั้ง');
+      return;
+    }
     
     setLoading(true);
     
     try {
-      // 1. ตรวจสอบและดึงพิกัด GPS จริงจากอุปกรณ์ก่อน
+      // 1. ตรวจสอบและดึงพิกัด GPS จริงจากอุปกรณ์ก่อน (หากไม่ได้เปิดสิทธิ์จะใช้พิกัด default ของระบบ)
       const gps = await getCurrentGpsCoordinates({ timeout: 10000 });
-      if (!gps.success || !gps.coords) {
-        setLoading(false);
-        const warnMsg = gps.message || 'กรุณาเปิดสิทธิ์การเข้าถึงตำแหน่ง (Location Permission) ใน Browser/อุปกรณ์ และเปิด GPS เพื่อบันทึกข้อมูลอาหาร';
-        toast.error(warnMsg, { duration: 6000, id: 'gps-permission-alert' });
-        alert(warnMsg);
-        return;
-      }
+      const hasGps = gps.success && Boolean(gps.coords);
+      const coords = hasGps
+        ? gps.coords
+        : {
+            latitude: DEFAULT_FOOD_LOCATION.latitude,
+            longitude: DEFAULT_FOOD_LOCATION.longitude,
+            accuracy: DEFAULT_FOOD_LOCATION.accuracy,
+          };
+      const sourceType = hasGps ? 'web' : DEFAULT_FOOD_LOCATION.sourceType;
 
-      // 2. ส่งพิกัด GPS เพื่อสร้าง food location
+      // 2. ส่งพิกัดเพื่อสร้าง food location
       const uploadRes = await uploadFoodLocationService({
         line_uid: user.id.toString(),
         user_id: user.id.toString(),
-        lat: gps.coords.latitude,
-        lng: gps.coords.longitude,
-        latitude: gps.coords.latitude,
-        longitude: gps.coords.longitude,
-        accuracy_m: gps.coords.accuracy,
-        source_type: 'web'
+        lat: coords.latitude,
+        lng: coords.longitude,
+        latitude: coords.latitude,
+        longitude: coords.longitude,
+        accuracy_m: coords.accuracy,
+        source_type: sourceType
       });
 
-      if (!uploadRes.success || !uploadRes.locatRefId) {
+      if (hasGps && (!uploadRes.success || !uploadRes.locatRefId)) {
         setLoading(false);
         const errMsg = uploadRes.error || 'ไม่พบพิกัด GPS ความแม่นยำสูงจากอุปกรณ์ กรุณาเปิดสิทธิ์การเข้าถึงตำแหน่ง';
         toast.error(errMsg, { duration: 6000, id: 'gps-upload-failed' });
@@ -470,7 +476,10 @@ const FoodMenu = () => {
         return;
       }
 
-      const locatRefId = uploadRes.locatRefId;
+      const locatRefId = uploadRes.locatRefId ?? null;
+      if (!hasGps) {
+        console.warn('Location permission not granted; using default coordinates with source_type:', sourceType);
+      }
       console.log('Created food location with locat_ref_id:', locatRefId);
 
       setShowConfirmModal(false);

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" role="img" aria-label="IMMDEE logo">
+  <defs>
+    <linearGradient id="imGold" x1="36" y1="64" x2="170" y2="164" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7C261" />
+      <stop offset="55%" stop-color="#EFA63D" />
+      <stop offset="100%" stop-color="#D4842A" />
+    </linearGradient>
+    <linearGradient id="imShade" x1="145" y1="70" x2="108" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CD7E28" />
+      <stop offset="100%" stop-color="#B76A1E" />
+    </linearGradient>
+    <linearGradient id="imGreen" x1="30" y1="90" x2="96" y2="176" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7EA559" />
+      <stop offset="100%" stop-color="#5B813D" />
+    </linearGradient>
+    <linearGradient id="imBowl" x1="60" y1="100" x2="146" y2="152" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8" />
+      <stop offset="68%" stop-color="#FFF6E5" />
+      <stop offset="100%" stop-color="#EEDBB8" />
+    </linearGradient>
+    <linearGradient id="imSoup" x1="62" y1="96" x2="138" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D98B31" />
+      <stop offset="52%" stop-color="#C67422" />
+      <stop offset="100%" stop-color="#B2621A" />
+    </linearGradient>
+    <linearGradient id="imSteam" x1="94" y1="16" x2="100" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6CEA0" />
+      <stop offset="100%" stop-color="#F2E4C8" stop-opacity="0.3" />
+    </linearGradient>
+    <linearGradient id="imHand" x1="78" y1="162" x2="152" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5B854" />
+      <stop offset="100%" stop-color="#EA9F38" />
+    </linearGradient>
+  </defs>
+
+  <!-- Soft double-ribbon heart steam -->
+  <path
+    d="M94 90c-2-18-24-28-20-45 3-11 16-12 24-2 5-10 19-13 26-4 8 10-7 24-23 37"
+    stroke="url(#imSteam)"
+    stroke-width="7.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M97 91c-1-10-11-18-9-28"
+    stroke="#E8D2A7"
+    stroke-width="4"
+    stroke-linecap="round"
+    opacity="0.55"
+  />
+
+  <!-- Soft wide heart body -->
+  <path
+    d="M100 182C54 156 22 126 22 92c0-22 16-36 37-36 16 0 30 9 41 24 11-15 25-24 41-24 21 0 37 14 37 36 0 34-32 64-78 90Z"
+    fill="url(#imGold)"
+  />
+  <!-- Right terracotta curve depth -->
+  <path
+    d="M161 63c11 6 17 17 17 29 0 34-32 64-78 90 29-20 64-53 64-85 0-13-1-24-3-34Z"
+    fill="url(#imShade)"
+    opacity="0.92"
+  />
+  <!-- Left sage-green inner wrap -->
+  <path
+    d="M22 92c0 34 32 64 78 90-14-8-36-26-47-42-13-19-19-34-19-48 0-7 2-12 5-17-10 4-17 10-17 17Z"
+    fill="url(#imGreen)"
+  />
+  <!-- Forest-green left heart accent outline -->
+  <path
+    d="M100 182C54 156 22 126 22 92c0-22 16-36 37-36 8 0 16 2 22 6"
+    stroke="#234B26"
+    stroke-width="5.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Healthy green leaf tucked behind bowl rim -->
+  <path
+    d="M104 88c1-20 14-31 32-32-1 18-12 30-32 32Z"
+    fill="#6F9A4E"
+    stroke="#234B26"
+    stroke-width="4.6"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M104 88c8-10 18-18 28-24.5"
+    stroke="#234B26"
+    stroke-width="3"
+    stroke-linecap="round"
+  />
+
+  <!-- Bowl body -->
+  <path
+    d="M49 99h102c0 33-22 55-51 55s-51-22-51-55Z"
+    fill="url(#imBowl)"
+    stroke="#234B26"
+    stroke-width="5.2"
+    stroke-linejoin="round"
+  />
+  <!-- Cute rounded bowl foot -->
+  <path
+    d="M80 151c4 5 11 7 20 7s16-2 20-7"
+    fill="#F3E4C8"
+    stroke="#234B26"
+    stroke-width="4.5"
+    stroke-linecap="round"
+  />
+
+  <!-- Bowl top rim & warm soup -->
+  <ellipse cx="100" cy="99" rx="51" ry="13.5" fill="#FFFDF8" stroke="#234B26" stroke-width="5" />
+  <ellipse cx="100" cy="99" rx="42" ry="8.5" fill="url(#imSoup)" />
+  <path d="M71 98c9-3 18-3 27 0" stroke="#F8DDA7" stroke-width="3.2" stroke-linecap="round" opacity="0.9" />
+  <path d="M106 101c7-2 15-2 22 0" stroke="#F8DDA7" stroke-width="2.8" stroke-linecap="round" opacity="0.85" />
+
+  <!-- Cute smiling face -->
+  <path d="M75 124c4-5.5 11-5.5 15 0" stroke="#234B26" stroke-width="5" stroke-linecap="round" />
+  <path d="M110 124c4-5.5 11-5.5 15 0" stroke="#234B26" stroke-width="5" stroke-linecap="round" />
+  <path d="M86 134c7.5 7.5 20.5 7.5 28 0" stroke="#234B26" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Soft cradling hand wrapping bottom-right -->
+  <path
+    d="M72 162c13 7 28 8 41 2 16-7 32-24 38-45 2.5-7.5-3-11-9-5-8 9-18 20-27 27-10 7-24 10-43 9"
+    fill="url(#imHand)"
+    stroke="#234B26"
+    stroke-width="4.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path d="M123 140c7.5-6 14.5-13.5 19-21.5" stroke="#234B26" stroke-width="3.2" stroke-linecap="round" />
+  <path d="M129 146.5c6.5-5.5 12.5-11.5 16.5-18.5" stroke="#234B26" stroke-width="3.2" stroke-linecap="round" />
+</svg>

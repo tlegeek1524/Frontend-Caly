@@ -1,0 +1,18 @@
+﻿Test ID,Module,Case / Gap Name,Type,Expected Behavior,Actual / Status,Rounds,Notes
+UT-001,menu.service.js,calculateDailyNutrition - Before eating photo only,Unit Test,Sum full calories and macros from foodRecords,PASS,10/10,menu.service.test.js
+UT-002,menu.service.js,calculateDailyNutrition - After compare with cal field,Unit Test,Use after-meal calories/macros for compared record and full values for others,PASS,10/10,menu.service.test.js
+UT-003,menu.service.js,calculateDailyNutrition - After compare with eat_percent field,Unit Test,Scale nutrition by eat_percent=50% with rounding,PASS,10/10,menu.service.test.js
+UT-004,menu.service.js,calculateDailyNutrition - Empty or null inputs,Unit Test,Return all zeros for empty array or null inputs,PASS,10/10,menu.service.test.js
+UT-005,location.service.test.js,DEFAULT_FOOD_LOCATION valid finite coords and marker,Unit Test,Finite latitude/longitude and sourceType=default_no_location,PASS,10/10,location.service.test.js
+UT-006,location.service.test.js,getCurrentGpsCoordinates unsupported browser,Unit Test,Return success=false and errorType=unsupported,PASS,10/10,location.service.test.js
+UT-007,location.service.test.js,getCurrentGpsCoordinates high accuracy success,Unit Test,Return success=true with GPS coords,PASS,10/10,location.service.test.js
+UT-008,location.service.test.js,getCurrentGpsCoordinates PERMISSION_DENIED message,Unit Test,Return errorType=denied without Mac-specific copy,PASS,10/10,location.service.test.js
+UT-009,location.service.test.js,getCurrentGpsCoordinates fallback on timeout,Unit Test,Retry with standard accuracy and succeed,PASS,10/10,location.service.test.js
+UT-010,location.service.test.js,getCurrentGpsCoordinates both attempts timeout,Unit Test,Return success=false and errorType=timeout,PASS,10/10,location.service.test.js
+UT-011,location.service.test.js,uploadFoodLocationService rejects NaN/Infinity,Unit Test,Return success=false without calling fetch,PASS,10/10,location.service.test.js
+UT-012,location.service.test.js,uploadFoodLocationService sends source_type=default_no_location,Unit Test,Include source_type in query and x-source-type header and parse locat_ref_id,PASS,10/10,location.service.test.js
+UT-013,location.service.test.js,uploadFoodLocationService non-OK HTTP response,Unit Test,Return success=false and error message cleanly,PASS,10/10,location.service.test.js
+GAP-001,foodmenu.jsx / maindashboard.jsx,handleConfirmSave silent return when !user?.id,Fix,Show error toast when user session is missing,FIXED,-,Shows Thai error message via message.error
+GAP-003,location.service.ts,Mac-specific GPS error message,Fix,Use platform-agnostic browser/device wording,FIXED,-,Removed hardcoded 'System Settings ของ Mac'
+GAP-004,location.service.ts,Missing finite number validation in uploadFoodLocationService,Fix,Reject NaN/Infinity before fetch,FIXED,-,Added Number.isFinite check
+GAP-005,PDPAConsentModal.tsx,Unconditional gps_consent=true before user responds,Fix,Set gps_consent based on actual geolocation callback,FIXED,-,Sets true on success and false on error
